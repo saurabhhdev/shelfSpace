@@ -1,57 +1,113 @@
-# Shelfspace — Developer Resource Management Workspace
+# 🗄️ Shelfspace — Developer Resource Management Workspace
 
-> A focused personal workspace for collecting, organizing, discovering, and reusing developer resources while building software.
+<div align="center">
 
-Shelfspace brings scattered developer resources—repositories, UI components, documentation, tools, color palettes, and code snippets—into one unified, searchable library and connects them directly to projects and collections where they are used.
+> **Your central hub for everything you build with.**  
+> Bring all your essential developer tools, GitHub repositories, UI components, code snippets, and useful references together. Organize the resources you discover, keep them within reach, and easily find what you need for your next idea or project.
+
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Express](https://img.shields.io/badge/Express-4.x-000000?logo=express&logoColor=white)](https://expressjs.com/)
+[![Drizzle ORM](https://img.shields.io/badge/Drizzle_ORM-PostgreSQL-C5F74F?logo=drizzle&logoColor=black)](https://orm.drizzle.team/)
+[![Neon Database](https://img.shields.io/badge/Neon-Serverless_Postgres-00E599?logo=postgresql&logoColor=white)](https://neon.tech/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+</div>
+
+---
+
+## 📸 Preview
+
+<div align="center">
+  <img src="./assets/screenshots/hero-preview.png" alt="Shelfspace - Central Hub for Developer Resources" width="880" style="border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.3);" />
+</div>
+
+---
+
+## 💡 About Shelfspace
+
+Every developer bookmarks hundreds of valuable links across Twitter, Reddit, GitHub stars, and browser bookmarks—only to lose track of them when actually building software.
+
+**Shelfspace** solves this friction by providing a fast, focused, and intelligent workspace designed specifically for engineering workflows:
+- **Intelligent URL Extraction:** Paste any documentation page, GitHub repo, npm library, UI kit, or article. Shelfspace auto-fetches OpenGraph metadata, favicons, site titles, descriptions, and previews.
+- **Smart Classification Engine:** Analyzes URLs, hostnames, page meta, and content to automatically categorize items (e.g., `github-repo`, `ui-component`, `documentation`, `tool`, `article`, `color-palette`, `cheatsheet`) and suggest context-aware tags.
+- **Project & Collection Bindings:** Connect resources directly to specific software projects you are actively building, or group them into curated thematic collections.
+- **Lightning-Fast Global Search (Cmd+K / Ctrl+K):** Instantly filter by keywords, tags, resource types, categories, or projects with instant keyboard shortcuts.
+- **Dual-Token & Cross-Origin Auth:** Production-ready authentication built with HTTP-only cookies and Bearer token fallback to ensure seamless sessions across Vercel custom domains and third-party cookie restrictions.
+- **Automated Soft-Delete & Trash Retention:** Move unused items to Trash with 30-day auto-purge maintenance powered by secure Vercel Cron.
+
+---
+
+## ✨ Key Features
+
+| Feature | Description |
+|---|---|
+| 🔍 **Command Palette (`Ctrl+K` / `Cmd+K`)** | Global quick-search across all saved titles, URLs, tags, and notes with keyboard navigation. |
+| ⚡ **One-Click Quick Add Drawer** | Instantly ingest resources from any page in the app without interrupting your workflow. |
+| 🏷️ **Multi-Dimensional Tagging** | Organize by language, framework, type, status, or custom user tags with color coding. |
+| 📁 **Projects & Workspaces** | Associate tools and libraries with real-world development projects to see your active tech stack in one view. |
+| 📚 **Curated Collections & Categories** | Build collections (e.g., "Design Systems", "AI Tools", "DevOps Starter Pack") with custom color branding. |
+| ⭐ **Favourites & Recents** | Quick-access dedicated views for frequently utilized documentation and newly bookmarked tools. |
+| 🛡️ **SSRF-Protected URL Scraper** | Safe fetching with DNS pre-resolution that blocks access to internal metadata, loopback (`127.0.0.1`), and private subnets (`RFC1918`). |
+| 🗑️ **30-Day Trash & Auto-Cleanup** | Soft-delete protection with one-click restore and automated midnight maintenance via Vercel Cron. |
+| 📱 **Responsive Dark-First UI** | Designed with modern dark aesthetic, smooth micro-interactions, Lucide & Flaticon icons, and mobile drawer layouts. |
 
 ---
 
 ## 🛠 Tech Stack
 
 ### Frontend
-- **React 19** + **TypeScript**
-- **Vite 8** with `@tailwindcss/vite` (Tailwind CSS v4)
-- **Lucide Icons** & **Flaticon UIcons**
-- **React Router v7** (protected authentication routes, nested layouts, client-side routing)
-- **Axios** (centralized API client with automatic token refresh & Bearer token fallback)
-- **TanStack Query v5** (asynchronous state management)
+- **Framework & Language:** React 19 + TypeScript
+- **Build Tooling:** Vite 8 + `@tailwindcss/vite` (Tailwind CSS v4)
+- **Routing:** React Router v7 (protected authentication routes, nested layouts, client-side SPA routing)
+- **State & Data Fetching:** TanStack Query v5 (React Query) for optimistic updates, caching, and background refetching
+- **HTTP Client:** Axios with centralized interceptors, automatic 401 token refresh, and dual cookie/Bearer token fallback
+- **Icons & Styling:** Lucide React, Flaticon UIcons, Tailwind CSS v4, `clsx` & `tailwind-merge`
 
 ### Backend
-- **Node.js** + **Express** + **TypeScript**
-- **Vercel Serverless Functions** (`api/index.ts` handler) & Local Node HTTP Server
-- **PostgreSQL** ([Neon Serverless Postgres](https://neon.tech)) with **Drizzle ORM**
-- **Vercel Cron** (`0 0 * * *` automated 30-day trash cleanup with `CRON_SECRET` protection)
-- **Zod** (runtime request validation middleware)
-- **Cross-Origin Authentication** with `SameSite=none`, `Secure=true`, and Dual Token Bearer support
-- **Cheerio** + **Safe Fetch** (SSRF-protected URL metadata extraction & OpenGraph parser)
-- **Security**: Helmet, CORS origin allowlisting, Express-Rate-Limit, reverse proxy trust, DNS IP checks
-- **Testing**: **Vitest** + **Supertest** (22 automated integration tests)
+- **Runtime & Server:** Node.js + Express 4.x + TypeScript
+- **Deployment Targets:** Vercel Serverless Functions (`api/index.ts` handler) & Local Node HTTP Server (`src/server.ts`)
+- **Database & ORM:** [Neon Serverless PostgreSQL](https://neon.tech) (connection pooled) with **Drizzle ORM** & Drizzle Kit
+- **Authentication & Security:** 
+  - Dual-layer JWT access (15 min) & refresh token rotation (7 days)
+  - `HttpOnly`, `SameSite=None`, `Secure=true` cookie support + in-memory Bearer token fallback
+  - SSRF protection via DNS pre-lookup (`backend/src/utils/ssrf.ts`)
+  - Helmet security headers, CORS origin allowlisting, Express Rate Limiter, and trust-proxy handling
+- **Metadata & Scraping:** Cheerio + Safe Fetch for OpenGraph, Twitter Cards, favicons, and metadata extraction
+- **Validation:** Zod request schema validation middleware
+- **Scheduled Maintenance:** Vercel Cron (`0 0 * * *`) protected by `CRON_SECRET` authorization
+- **Testing:** Vitest + Supertest integration test suite
 
 ---
 
-## 📁 Project Structure
+## 📁 Repository Structure
 
 ```text
 shelfspace/
+├── assets/
+│   └── screenshots/
+│       └── hero-preview.png     # Application preview showcase
+│
 ├── backend/
 │   ├── api/
 │   │   └── index.ts             # Vercel Serverless Function entry point
 │   ├── src/
-│   │   ├── config/              # Database connection & environment configuration
+│   │   ├── config/              # Database connection, env loader & configuration
 │   │   ├── db/                  # Drizzle ORM schema, migrations, connection pool
 │   │   ├── middleware/          # Auth guards, validation, rate limiting, error handlers
 │   │   ├── modules/
-│   │   │   ├── auth/            # Auth controller, service, token rotation, sessions
-│   │   │   ├── cron/            # Vercel Cron maintenance routes & secret guard
-│   │   │   ├── resources/       # Resource CRUD, metadata extraction, classification
-│   │   │   ├── projects/        # Project management & resource association
+│   │   │   ├── auth/            # Auth controller, service, session rotation
 │   │   │   ├── collections/     # Collections & category organization
+│   │   │   ├── cron/            # Vercel Cron maintenance routes & secret guard
+│   │   │   ├── projects/        # Project management & resource association
+│   │   │   ├── resources/       # CRUD, metadata extraction, classification engine
 │   │   │   └── search/          # Search & multi-filter service
-│   │   ├── scripts/             # Seed & data wipe utilities
+│   │   ├── scripts/             # Database seed & test data utilities
 │   │   ├── tests/               # Vitest integration test suite (22 tests)
 │   │   ├── utils/               # SSRF validation, logger, response formatters
-│   │   ├── app.ts               # Shared Express application configuration
-│   │   └── server.ts            # Local standalone development server entry point
+│   │   ├── app.ts               # Shared Express application setup
+│   │   └── server.ts            # Local development HTTP server
 │   ├── drizzle.config.ts        # Drizzle Kit configuration
 │   ├── vercel.json              # Vercel Function rewrites & cron configuration
 │   ├── package.json
@@ -60,7 +116,7 @@ shelfspace/
 ├── frontend/
 │   ├── public/                  # Favicons, SVGs, and _redirects for SPA routing
 │   ├── src/
-│   │   ├── api/                 # Axios client with transparent 401 token refresh & dual token support
+│   │   ├── api/                 # Axios client with transparent 401 token refresh
 │   │   ├── components/
 │   │   │   ├── collections/     # Create & edit collection modals
 │   │   │   ├── landing/         # Landing hero, features, FAQ, product tour
@@ -80,22 +136,20 @@ shelfspace/
 │   └── vite.config.ts
 │
 ├── .env.example                 # Root environment reference
-├── package.json                 # Workspace scripts
+├── package.json                 # Monorepo workspace scripts
 └── README.md
 ```
 
 ---
 
-## 🚀 Local Development Setup
+## 🚀 Getting Started
 
 ### 1. Prerequisites
-- **Node.js** (v18 or higher)
-- **npm** (v9 or higher)
-- A **Neon PostgreSQL** database (or local PostgreSQL)
+- **Node.js** (v18.x or v20.x recommended)
+- **npm** (v9.x or higher)
+- A **Neon PostgreSQL** database instance (or local PostgreSQL)
 
-### 2. Installation
-
-Clone the repository and install dependencies:
+### 2. Clone & Install
 
 ```bash
 git clone https://github.com/saurabhhdev/shelfSpace.git
@@ -107,19 +161,21 @@ cd backend && npm install
 # Install frontend dependencies
 cd ../frontend && npm install
 
-# Return to root
+# Return to root directory
 cd ..
 ```
 
-### 3. Environment Configuration
+---
 
-Create `.env` files in both `backend` and `frontend`:
+### 3. Environment Variables Configuration
+
+Create `.env` files in both the `backend/` and `frontend/` folders.
 
 #### Backend (`backend/.env`):
 ```env
 PORT=5000
 NODE_ENV=development
-DATABASE_URL=postgresql://user:password@endpoint-pooler.neon.tech/neondb?sslmode=require
+DATABASE_URL=postgresql://user:password@ep-sample-pooler.us-east-2.aws.neon.tech/neondb?sslmode=require
 JWT_ACCESS_SECRET=shelfspace_dev_access_secret_super_secure_key_12345
 JWT_REFRESH_SECRET=shelfspace_dev_refresh_secret_super_secure_key_67890
 ACCESS_TOKEN_EXPIRY=15m
@@ -135,46 +191,50 @@ CRON_SECRET=local_cron_maintenance_secret
 ```env
 VITE_API_URL=/api
 ```
+*(In development, Vite proxies `/api` requests to `http://localhost:5000`).*
 
-### 4. Database Setup & Migration
+---
 
-Push the schema to your Neon PostgreSQL database using Drizzle Kit:
+### 4. Database Setup & Seeding
+
+Push the schema migrations to your Neon database via Drizzle Kit:
 
 ```bash
 cd backend
 npm run db:push
 ```
 
-Seed initial developer resources and the clean demo account:
+Seed initial developer resources and a ready-to-test demo account:
 
 ```bash
 npm run seed
 ```
 
-**Default Demo Account:**
+**Pre-seeded Demo Credentials:**
 - **Email:** `demo@shelfspace.dev`
 - **Password:** `Password123!`
 
-### 5. Running Local Development
+---
 
-From the repository root:
+### 5. Running in Development Mode
+
+You can run both services concurrently using the workspace scripts from the root directory:
 
 ```bash
-# Terminal 1 — Backend (http://localhost:5000)
+# Terminal 1 — Backend API (runs on http://localhost:5000)
 npm run dev:backend
 
-# Terminal 2 — Frontend (http://localhost:5173)
+# Terminal 2 — Frontend App (runs on http://localhost:5173)
 npm run dev:frontend
 ```
 
+Now open your browser and navigate to **`http://localhost:5173`**.
+
 ---
 
-## ☁️ Vercel + Neon Production Deployment
+## ☁️ Production Deployment Architecture
 
-The application is deployed as **two separate Vercel projects** connected to the **SAME GitHub repository**:
-- **Project 1 (Frontend):** `shelfspace.vercel.app` (Root Directory: `frontend`)
-- **Project 2 (Backend API):** `shelfspace-api.vercel.app` (Root Directory: `backend`)
-- **Database:** [Neon PostgreSQL](https://neon.tech) (Serverless pooled connection)
+Shelfspace is built to deploy seamlessly on **Vercel** + **Neon Serverless PostgreSQL** using a split-project architecture from the same repository:
 
 ```
 [User Browser]
@@ -183,10 +243,10 @@ The application is deployed as **two separate Vercel projects** connected to the
 ┌─────────────────────────────────┐
 │   Frontend Vercel Project       │
 │   https://shelfspace.vercel.app │
-│   (Vite + React SPA)            │
+│   (Vite + React 19 SPA)         │
 └────────────────┬────────────────┘
                  │ Cross-Origin HTTPS
-                 │ (withCredentials + Bearer Token)
+                 │ (withCredentials + Dual-Layer Bearer Token)
                  ▼
 ┌─────────────────────────────────────┐
 │   Backend Vercel Project            │
@@ -201,142 +261,67 @@ The application is deployed as **two separate Vercel projects** connected to the
 └─────────────────────────────────────┘
 ```
 
----
+### Vercel Backend Project Configuration (`shelfspace-api`)
+- **Root Directory:** `backend`
+- **Framework Preset:** `Other`
+- **Build Command:** `npm run build`
+- **Environment Variables:**
+  - `NODE_ENV`: `production`
+  - `DATABASE_URL`: `postgresql://...-pooler...neon.tech/neondb?sslmode=require`
+  - `PG_MAX_POOL`: `5`
+  - `JWT_ACCESS_SECRET`: `<generated-secure-string>`
+  - `JWT_REFRESH_SECRET`: `<generated-secure-string>`
+  - `FRONTEND_URL`: `https://shelfspace.vercel.app`
+  - `COOKIE_SAME_SITE`: `none`
+  - `COOKIE_SECURE`: `true`
+  - `CRON_SECRET`: `<generated-secure-string>`
 
-### Step 1: Prepare Neon PostgreSQL Database
-
-1. Sign in to your [Neon Console](https://console.neon.tech).
-2. Create a new project named `shelfspace`.
-3. In the Neon Dashboard, copy your connection string.
-   - For application requests in Vercel, check the **"Pooled connection"** checkbox to use the connection pooler endpoint (contains `-pooler` in the hostname).
-   - Format: `postgresql://user:password@ep-xyz-pooler.us-east-2.aws.neon.tech/neondb?sslmode=require`
-4. From your local terminal, apply the schema to Neon:
-   ```bash
-   cd backend
-   DATABASE_URL="<your-neon-direct-or-pooled-url>" npm run db:push
-   DATABASE_URL="<your-neon-direct-or-pooled-url>" npm run seed
-   ```
-
----
-
-### Step 2: Deploy Backend Vercel Project (`shelfspace-api`)
-
-1. Go to your [Vercel Dashboard](https://vercel.com/dashboard) and click **"Add New"** > **"Project"**.
-2. Select your repository: `saurabhhdev/shelfSpace`.
-3. In the project setup screen:
-   - **Project Name:** `shelfspace-api` (or custom name)
-   - **Framework Preset:** `Other`
-   - **Root Directory:** Click "Edit" and choose `backend`
-   - **Build Command:** `npm run build`
-   - **Output Directory:** Leave default
-4. Add the following **Environment Variables**:
-
-| Variable | Value | Notes |
-|---|---|---|
-| `NODE_ENV` | `production` | Enables production security & trust proxy |
-| `DATABASE_URL` | `postgresql://...-pooler...neon.tech/neondb?sslmode=require` | Use Neon Pooled connection string |
-| `PG_MAX_POOL` | `5` | Maximum database pool clients per serverless function |
-| `JWT_ACCESS_SECRET` | `<32+ char random string>` | Generate e.g. via `openssl rand -hex 32` |
-| `JWT_REFRESH_SECRET` | `<32+ char random string>` | Generate e.g. via `openssl rand -hex 32` |
-| `FRONTEND_URL` | `https://shelfspace.vercel.app` | Exact URL of your Frontend Vercel Project |
-| `COOKIE_SAME_SITE` | `none` | Required for cross-subdomain cookies on Vercel |
-| `COOKIE_SECURE` | `true` | Required when `SameSite=none` (HTTPS) |
-| `CRON_SECRET` | `<32+ char random string>` | Protects the daily maintenance cron endpoint |
-
-5. Click **"Deploy"**.
-6. Note the deployed backend URL: `https://shelfspace-api.vercel.app`.
-   - Verify health: Visit `https://shelfspace-api.vercel.app/api/health` in your browser. It should return `{"success": true, "data": {"status": "healthy"}}`.
+### Vercel Frontend Project Configuration (`shelfspace`)
+- **Root Directory:** `frontend`
+- **Framework Preset:** `Vite`
+- **Build Command:** `npm run build`
+- **Output Directory:** `dist`
+- **Environment Variables:**
+  - `VITE_API_URL`: `https://shelfspace-api.vercel.app/api`
 
 ---
 
-### Step 3: Deploy Frontend Vercel Project (`shelfspace`)
+## 🔒 Security & Reliability Highlights
 
-1. Go to your [Vercel Dashboard](https://vercel.com/dashboard) and click **"Add New"** > **"Project"**.
-2. Select the **same** repository: `saurabhhdev/shelfSpace`.
-3. In the project setup screen:
-   - **Project Name:** `shelfspace`
-   - **Framework Preset:** `Vite`
-   - **Root Directory:** Click "Edit" and choose `frontend`
-   - **Build Command:** `npm run build`
-   - **Output Directory:** `dist`
-4. Add the following **Environment Variable**:
-
-| Variable | Value | Notes |
-|---|---|---|
-| `VITE_API_URL` | `https://shelfspace-api.vercel.app/api` | Full URL to your backend `/api` |
-
-5. Click **"Deploy"**.
-6. Visit `https://shelfspace.vercel.app`. Your application is now live!
-
----
-
-### Step 4: Verify Cross-Domain Authentication & CORS
-
-1. In `shelfspace-api` Vercel settings, verify that `FRONTEND_URL` matches your actual frontend domain (`https://shelfspace.vercel.app`).
-2. Log in using `demo@shelfspace.dev` / `Password123!`.
-3. Open Developer Tools > Network:
-   - The `/api/auth/login` response will set `access_token` and `refresh_token` cookies with `SameSite=None; Secure; HttpOnly`.
-   - The frontend Axios client automatically caches the Bearer access token for browsers with strict third-party cookie isolation.
-
----
-
-### Step 5: Vercel Cron Maintenance (Expired Trash Cleanup)
-
-- Configured in `backend/vercel.json`:
-  ```json
-  {
-    "crons": [
-      {
-        "path": "/api/cron/cleanup-trash",
-        "schedule": "0 0 * * *"
-      }
-    ]
-  }
-  ```
-- Vercel Cron triggers `GET /api/cron/cleanup-trash` daily at midnight UTC.
-- Vercel automatically passes `Authorization: Bearer <CRON_SECRET>`.
-- The endpoint permanently purges trashed resources older than 30 days.
-- **Manual Verification:**
-  ```bash
-  curl -X GET "https://shelfspace-api.vercel.app/api/cron/cleanup-trash" \
-    -H "Authorization: Bearer <YOUR_CRON_SECRET>"
-  ```
+1. **SSRF Hardening (`backend/src/utils/ssrf.ts`):**  
+   Metadata scraping strictly verifies target hostnames via DNS resolution prior to connecting, dropping requests bound for localhost (`127.0.0.0/8`), private networks (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`), link-local metadata addresses (`169.254.169.254`), and cloud instance metadata.
+2. **Dual-Layer Cross-Origin Auth:**  
+   Combines `SameSite=None; Secure; HttpOnly` cookies with an automatic Bearer token client-side cache so authentication remains 100% resilient across Safari ITP, Firefox Enhanced Tracking Protection, and separated subdomain hosting.
+3. **Session Revocation Tracking:**  
+   Every session stores `userAgent`, `ipAddress`, and `lastActiveAt`. Revoking individual sessions or logging out everywhere immediately invalidates active sessions.
+4. **Tenant Isolation:**  
+   All SQL queries in Drizzle enforce ownership matching against `req.user.id`.
+5. **Automated Trash Lifecycle:**  
+   Resources deleted by users are held in a soft-deleted status (`trashed_at`) for 30 days. Daily Vercel Cron jobs trigger `/api/cron/cleanup-trash` to permanently prune expired entries.
 
 ---
 
 ## 🧪 Testing & Verification
 
-Run the automated integration test suite:
+Run the automated integration test suite against Neon Postgres:
 
 ```bash
-# Run all 22 tests against Neon PostgreSQL
+# Run Vitest integration test suite (22 tests)
 npm --prefix backend test
 ```
 
-Build verification:
+Run production builds:
 
 ```bash
-# Backend TypeScript compilation
+# Typecheck & build backend
 npm --prefix backend run build
 
-# Frontend production bundle
+# Typecheck & build frontend bundle
 npm --prefix frontend run build
 ```
 
 ---
 
-## 🔒 Security Architecture
+## 📜 License
 
-1. **SSRF Protection (`backend/src/utils/ssrf.ts`)**: Outbound metadata fetches resolve target hostnames before dispatching requests, blocking loopback (`127.0.0.0/8`), private RFC1918 networks (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`), link-local metadata addresses (`169.254.169.254`), and cloud provider internal metadata endpoints.
-2. **Dual-Layer Authentication**: HTTP-Only cookies combined with in-memory Bearer token fallback for seamless compatibility across cross-site subdomains (`*.vercel.app`) and Safari ITP.
-3. **Session Revocation & Tracking**: Every session tracks User-Agent, IP address, and last active timestamp. Individual or bulk revocation is enforced on every request.
-4. **Tenant Data Ownership Isolation**: Every resource, project, and collection query strictly enforces the authenticated user ID at the SQL query level.
-5. **Reverse Proxy Trust**: The backend enables `trust proxy` in production to correctly detect client IPs and enforce rate limits behind reverse proxies (Vercel, Cloudflare).
-6. **Graceful Error Sanitization**: Internal 500 errors in production are sanitized to prevent database schema or stack trace leakage to clients.
-7. **Protected Maintenance Crons**: Scheduled maintenance endpoints require `CRON_SECRET` authentication.
-
----
-
-## 📄 License
-
-This project is licensed under the [MIT License](LICENSE).
+This project is open-source and licensed under the [MIT License](LICENSE).
