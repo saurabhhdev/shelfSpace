@@ -13,7 +13,7 @@ export const PRE_MADE_COLLECTIONS: PreMadeCollection[] = [
   { name: 'Full Stack', color: '#8b5cf6', iconName: 'layers' },
   { name: 'UI Components', color: '#ec4899', iconName: 'paint-brush' },
   { name: 'Developer Tools', color: '#D97757', iconName: 'settings-sliders' },
-  { name: 'AI & ML', color: '#06b6d4', iconName: 'sparkles' },
+  { name: 'AI & ML', color: '#06b6d4', iconName: 'cpu' },
   { name: 'Learning Resources', color: '#f59e0b', iconName: 'book-alt' },
   { name: 'Design Inspiration', color: '#f43f5e', iconName: 'eye' },
   { name: 'GitHub Repositories', color: '#FAF9F5', iconName: 'box' },

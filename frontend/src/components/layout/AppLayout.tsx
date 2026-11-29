@@ -111,7 +111,7 @@ export const AppLayout: React.FC = () => {
     };
   }, []);
 
-  // Navigation items: Projects, Collections, Categories visually distinct
+  // Navigation items: Primary workspace destinations
   const navItems = [
     { to: '/dashboard', label: 'Dashboard', iconName: 'apps' },
     { to: '/library', label: 'All Resources', iconName: 'layers' },
@@ -119,6 +119,7 @@ export const AppLayout: React.FC = () => {
     { to: '/collections', label: 'Collections', iconName: 'boxes' },
     { to: '/categories', label: 'Categories', iconName: 'bookmark' },
     { to: '/favourites', label: 'Favorites', iconName: 'star' },
+    { to: '/trash', label: 'Trash', iconName: 'trash' },
   ];
 
   const handleLogout = async () => {
@@ -511,7 +512,18 @@ export const AppLayout: React.FC = () => {
             </Link>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
+            {/* Quick Add Resource CTA in Header */}
+            <button
+              type="button"
+              onClick={() => setIsAddModalOpen(true)}
+              className="flex items-center gap-1.5 h-8 px-2.5 sm:px-3 rounded-md bg-[#D97757] hover:bg-[#EE8360] text-white text-xs font-medium shadow-[inset_0_1px_0_0_rgba(255,255,255,0.2),0_1px_2px_rgba(0,0,0,0.3)] transition-all active:scale-[0.98] cursor-pointer"
+              title="Add a new resource"
+            >
+              <Flaticon name="plus" className="text-[11px]" />
+              <span className="hidden sm:inline">Add Resource</span>
+            </button>
+
             {/* Compact Global Search */}
             <button
               type="button"

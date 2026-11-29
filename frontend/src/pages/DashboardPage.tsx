@@ -122,16 +122,16 @@ export const DashboardPage: React.FC = () => {
         )}
       </div>
 
-      {/* First-time User Experience: Compact Contextual Empty State (Only shown when 0 resources) */}
+      {/* First-time User Experience: Focused Quick-Start Banner */}
       {!isLoading && totalCount === 0 && (
         <div className="p-4 sm:p-5 rounded-lg bg-[#1C1C1B] border border-[#3E3E38] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <h2 className="text-sm font-semibold text-[#FAF9F5] flex items-center gap-2">
-              <Flaticon name="sparkles" className="text-xs text-[#D97757]" />
-              <span>Start by adding something useful.</span>
+              <Flaticon name="layers" className="text-xs text-[#D97757]" />
+              <span>Workspace is ready</span>
             </h2>
             <p className="text-xs text-[#B7B5A9] max-w-xl leading-relaxed">
-              Save a developer tool, GitHub repository, UI component, code snippet or reference. You can organize everything later.
+              Add your first tool, GitHub repository, code snippet, or documentation page to begin building your personal developer library.
             </p>
           </div>
           <Button
@@ -145,45 +145,51 @@ export const DashboardPage: React.FC = () => {
         </div>
       )}
 
-      {/* B. Resource Summary (Three Small Figures) */}
+      {/* B. Resource Summary */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <Link
           to="/library"
-          className="p-3.5 rounded-md bg-[#1C1C1B] border border-[#3E3E38] hover:border-neutral-500 transition-colors group flex items-center justify-between"
+          className="p-3.5 rounded-md bg-[#1C1C1B] border border-[#3E3E38] hover:border-neutral-500 hover:bg-white/[0.02] transition-all group flex items-center justify-between"
         >
           <div>
             <span className="text-xs text-neutral-400 block mb-1">Total Resources</span>
-            <span className="text-xl font-semibold tracking-tight text-[#FAF9F5]">
+            <span className="text-xl font-semibold tracking-tight text-[#FAF9F5] font-mono">
               {totalCount}
             </span>
           </div>
-          <Flaticon name="layers" className="text-sm text-neutral-500 group-hover:text-white transition-colors" />
+          <div className="w-8 h-8 rounded-md bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-neutral-400 group-hover:text-white group-hover:border-white/10 transition-colors">
+            <Flaticon name="layers" className="text-xs" />
+          </div>
         </Link>
 
         <Link
           to="/favourites"
-          className="p-3.5 rounded-md bg-[#1C1C1B] border border-[#3E3E38] hover:border-neutral-500 transition-colors group flex items-center justify-between"
+          className="p-3.5 rounded-md bg-[#1C1C1B] border border-[#3E3E38] hover:border-neutral-500 hover:bg-white/[0.02] transition-all group flex items-center justify-between"
         >
           <div>
             <span className="text-xs text-neutral-400 block mb-1">Favorites</span>
-            <span className="text-xl font-semibold tracking-tight text-[#FAF9F5]">
+            <span className="text-xl font-semibold tracking-tight text-[#FAF9F5] font-mono">
               {favoriteCount}
             </span>
           </div>
-          <Flaticon name="star" className="text-sm text-amber-400/80 group-hover:text-amber-400 transition-colors" />
+          <div className="w-8 h-8 rounded-md bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 group-hover:bg-amber-400/15 transition-colors">
+            <Flaticon name="star" variant="sr" className="text-xs" />
+          </div>
         </Link>
 
         <Link
           to="/categories"
-          className="p-3.5 rounded-md bg-[#1C1C1B] border border-[#3E3E38] hover:border-neutral-500 transition-colors group flex items-center justify-between"
+          className="p-3.5 rounded-md bg-[#1C1C1B] border border-[#3E3E38] hover:border-neutral-500 hover:bg-white/[0.02] transition-all group flex items-center justify-between"
         >
           <div>
             <span className="text-xs text-neutral-400 block mb-1">Categories</span>
-            <span className="text-xl font-semibold tracking-tight text-[#FAF9F5]">
+            <span className="text-xl font-semibold tracking-tight text-[#FAF9F5] font-mono">
               {categoryCount}
             </span>
           </div>
-          <Flaticon name="bookmark" className="text-sm text-neutral-500 group-hover:text-white transition-colors" />
+          <div className="w-8 h-8 rounded-md bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-neutral-400 group-hover:text-white group-hover:border-white/10 transition-colors">
+            <Flaticon name="bookmark" className="text-xs" />
+          </div>
         </Link>
       </div>
 

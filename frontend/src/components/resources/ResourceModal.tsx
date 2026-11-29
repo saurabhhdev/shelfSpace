@@ -531,10 +531,10 @@ export const ResourceModal: React.FC<ResourceModalProps> = ({
                     : 'text-neutral-400 hover:text-white'
                 )}
               >
-                <Flaticon name="sparkles" className="text-xs text-[#D97757]" />
-                <span>Auto Add</span>
+                <Flaticon name="link" className="text-xs text-[#D97757]" />
+                <span>Fetch from URL</span>
                 <span className="text-[10px] text-neutral-500 font-normal hidden sm:inline">
-                  (Retrieve via URL)
+                  (Auto-extract details)
                 </span>
               </button>
 
@@ -552,9 +552,9 @@ export const ResourceModal: React.FC<ResourceModalProps> = ({
                 )}
               >
                 <Flaticon name="pencil" className="text-xs" />
-                <span>Manual Add</span>
+                <span>Manual Entry</span>
                 <span className="text-[10px] text-neutral-500 font-normal hidden sm:inline">
-                  (Complete control)
+                  (Custom fields)
                 </span>
               </button>
             </div>
@@ -624,10 +624,10 @@ export const ResourceModal: React.FC<ResourceModalProps> = ({
                   size="sm"
                   onClick={handleFetchMetadata}
                   disabled={!url.trim() || isFetchingMeta}
-                  leftIcon={<Flaticon name="sparkles" className="text-xs" />}
+                  leftIcon={<Flaticon name="download" className="text-xs" />}
                   className="shrink-0"
                 >
-                  Fetch Details
+                  Fetch Metadata
                 </Button>
               </div>
 

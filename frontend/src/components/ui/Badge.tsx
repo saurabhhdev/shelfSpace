@@ -17,11 +17,11 @@ export const Badge: React.FC<BadgeProps> = ({
   ...props
 }) => {
   const baseStyle =
-    'bg-white/[0.05] text-neutral-300 border border-white/[0.08] rounded-md';
+    'bg-[#1C1C1B] text-[#C3C0B6] border border-[#3E3E38] rounded font-medium';
 
   const sizes = {
-    sm: 'text-[11px] px-2 py-0.5 font-medium leading-none',
-    md: 'text-xs px-2.5 py-1 font-medium leading-none',
+    sm: 'text-[11px] px-2 py-0.5 leading-tight',
+    md: 'text-xs px-2.5 py-1 leading-tight',
   };
 
   return (
