@@ -18,8 +18,8 @@
     "developer-resources",
     "workspace"
   ],
-  "author": "",
-  "license": "ISC",
+  "author": "Saurabh Pandey",
+  "license": "MIT",
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "cheerio": "^1.1.2",
